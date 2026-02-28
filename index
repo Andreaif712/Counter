@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .counter-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            min-width: 400px;
+            justify-content: space-between;
+        }
+
+        button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .counter-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .counter-number {
+            font-size: 72px;
+            font-weight: bold;
+            color: #333;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .counter-label {
+            font-size: 14px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reset-btn {
+            width: auto;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .reset-btn:hover {
+            background: #d0d0d0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="counter-container">
+        <button class="decrease-btn" onclick="decreaseCounter()">−</button>
+        
+        <div class="counter-display">
+            <div class="counter-number" id="counterValue">0</div>
+            <span class="counter-label">Count</span>
+            <button class="reset-btn" onclick="resetCounter()">Reset</button>
+        </div>
+        
+        <button class="increase-btn" onclick="increaseCounter()">+</button>
+    </div>
+
+    <script>
+        let counter = 0;
+
+        function increaseCounter() {
+            counter++;
+            updateDisplay();
+        }
+
+        function decreaseCounter() {
+            counter--;
+            updateDisplay();
+        }
+
+        function resetCounter() {
+            counter = 0;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('counterValue').textContent = counter;
+        }
+    </script>
+</body>
+</html>
